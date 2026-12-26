@@ -46,7 +46,6 @@ namespace Seri_port_programi
         {
             if (serialPort1.IsOpen)
             {
-                // Başına '#' koyarak gönderir (Örn: #14:30:00)
                 string saatVerisi = "#" + txtSaat.Text.Trim().TrimStart('#');
                 serialPort1.WriteLine(saatVerisi);
             }
@@ -62,7 +61,6 @@ namespace Seri_port_programi
             {
                 string simdi = DateTime.Now.ToString("HH:mm:ss");
                 txtSaat.Text = simdi;
-                // Başına '#' koyarak gönderir
                 serialPort1.WriteLine("#" + simdi);
             }
             else
@@ -75,7 +73,6 @@ namespace Seri_port_programi
         {
             if (serialPort1.IsOpen)
             {
-                // Türkçe karakterleri dönüştür ve başında '#' olmadan düz metin gönder
                 string metin = txtMetin.Text.Trim().TrimStart('#')
                     .Replace('ç', 'c').Replace('Ç', 'C')
                     .Replace('ğ', 'g').Replace('Ğ', 'G')
